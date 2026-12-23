@@ -159,9 +159,7 @@ def test_long_repo_description_is_truncated_to_fit_budget():
     budget = 10_000
 
     with _client(payload, meta=meta, file_text="print('hello') " * 20) as c:
-        out = tools.build_digest(
-            "https://github.com/o/r", c, budget=budget
-        )
+        out = tools.build_digest("https://github.com/o/r", c, budget=budget)
 
     assert len(out) <= budget
     assert "... [description truncated]" in out

@@ -200,24 +200,16 @@ def build_digest(repo_url: str, client: httpx.Client, budget: int = DIGEST_BUDGE
         marker = "... [description truncated]"
         description_start = output.index("\n\n> ") + len("\n\n> ")
         description_end = description_start + len(desc)
-        description_limit = max(
-            budget - (len(output) - len(desc)) - len(marker), 0
-        )
+        description_limit = max(budget - (len(output) - len(desc)) - len(marker), 0)
         shortened_desc = desc[:description_limit] + marker
-        output = (
-            output[:description_start]
-            + shortened_desc
-            + output[description_end:]
-        )
+        output = output[:description_start] + shortened_desc + output[description_end:]
 
         while len(output) > budget and file_sections:
             removed_section = file_sections.pop()
             if "\n> ⚠️ Could not fetch:" not in removed_section:
                 included -= 1
             omitted = max(len(ranked) - included, 0)
-            budget_note = (
-                f", {omitted:,} omitted to fit {budget:,} chars" if omitted else ""
-            )
+            budget_note = f", {omitted:,} omitted to fit {budget:,} chars" if omitted else ""
             files_start = output.index("## Files (")
             output = (
                 output[:files_start]
@@ -226,7 +218,7 @@ def build_digest(repo_url: str, client: httpx.Client, budget: int = DIGEST_BUDGE
             ).strip()
 
         if len(output) > budget:
-            output = output[:max(budget, 0)]
+            output = output[: max(budget, 0)]
     return output
 
 
